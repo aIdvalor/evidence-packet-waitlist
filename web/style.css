@@ -1,0 +1,29 @@
+:root { --ink:#1b1d22; --muted:#5b6070; --bg:#f6f6f8; --card:#fff; --accent:#1f5eff; --line:#dfe2ea; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+main.wrap { padding-top: 56px; padding-bottom: 8px; }
+.skip { position:absolute; left:-999px; top:0; background:#000; color:#fff; padding:8px 12px; }
+.skip:focus { left:8px; top:8px; z-index:5; }
+.eyebrow { margin:0 0 12px; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+h1 { margin:0 0 14px; font-size: clamp(28px, 5vw, 40px); line-height:1.15; letter-spacing:-.01em; }
+.lead { margin:0 0 28px; font-size:19px; color:var(--muted); }
+h2 { margin:0 0 8px; font-size:20px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 22px 20px; margin:0 0 16px; }
+section p { margin:0; }
+.join { box-shadow: 0 0 0 1px rgba(31,94,255,.08), 0 12px 40px -18px rgba(31,94,255,.45); }
+label { display:block; font-weight:600; margin:10px 0 6px; }
+.row { display:flex; gap:10px; flex-wrap:wrap; }
+input[type=email] { flex:1 1 240px; min-height:48px; padding:0 14px; font:inherit; border:1px solid #b9bfce; border-radius:12px; background:#fff; color:var(--ink); }
+input[type=email]:focus-visible, .btn:focus-visible, a:focus-visible { outline:3px solid #8fb0ff; outline-offset:2px; }
+.btn { min-height:48px; padding:0 20px; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:12px; cursor:pointer; }
+.btn[disabled] { opacity:.55; cursor:not-allowed; }
+.hp { position:absolute; left:-9999px; height:0; overflow:hidden; }
+.priv { margin-top:10px; font-size:14px; color:var(--muted); }
+.msg { margin-top:8px; min-height:1.4em; font-weight:600; }
+.msg.err { color:#b3261e; }
+a { color:var(--accent); }
+.foot { padding-top:20px; padding-bottom:40px; font-size:13px; color:var(--muted); }
+.foot p { margin:0 0 8px; }
+@media (prefers-reduced-motion: no-preference) { .btn { transition: transform .12s ease; } .btn:active { transform: scale(.98); } }

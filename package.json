@@ -1,0 +1,8 @@
+{
+  "name": "evidence-packet-waitlist",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One-page demand test: would merchants want an evidence packet for delivered-not-received disputes? Not built. Email only. Not legal advice.",
+  "scripts": { "test": "node tests/e2e/waitlist.test.mjs", "serve": "python3 -m http.server 8092" },
+  "license": "MIT"
+}

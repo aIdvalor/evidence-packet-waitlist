@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://us.i.posthog.com https://docs.google.com; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence packet for “delivered, not received” disputes: an idea, not built yet</title>
+<meta name="description" content="Would a ready-made evidence packet help you with “delivered, not received” disputes? I'm checking whether merchants want it before I build anything. Email only. Not legal advice.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<a class="skip" href="#join">Skip to the email box</a>
+<main class="wrap">
+  <p class="eyebrow">An idea, not a product yet</p>
+  <h1>Would a ready-made evidence packet help you with “delivered, not received” disputes?</h1>
+  <p class="lead">I'm checking whether merchants want this before I build anything. Nothing exists yet, and I have no date.</p>
+
+  <section class="idea" aria-labelledby="idea-h">
+    <h2 id="idea-h">The idea</h2>
+    <p>A buyer says a package never arrived. You have to line up the order, the carrier scans and your own policy before the deadline. I'm asking whether one tidy summary of that would save you time.</p>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="join-h">
+    <h2 id="join-h">If you'd want it, say so</h2>
+    <form id="wl" novalidate>
+      <label for="email">Your email</label>
+      <div class="row">
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@yourshop.com" aria-describedby="priv msg">
+        <button type="submit" id="go" class="btn">Join the waitlist</button>
+      </div>
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></label></p>
+      <p class="priv" id="priv">Email only. I'll use it to write to you about this idea, nothing else. No card, no name, no store name. Ask me and I'll delete it.</p>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <noscript><p class="msg">This form needs JavaScript. Nothing is sent without it.</p></noscript>
+  </section>
+
+  <section class="now" aria-labelledby="now-h">
+    <h2 id="now-h">What exists today</h2>
+    <p>A proof-of-concept agent for these claims, run on made-up orders, where a person confirms each simulated refund. It's a recorded demo, not a product, and the page calls no model.
+      <a href="https://aidvalor.github.io/dnr-agent/" data-cta="see_dnr_demo">See the DNR Agent demo</a>.</p>
+  </section>
+</main>
+<footer class="wrap foot">
+  <p>Not legal advice. Evidence rules and deadlines differ by processor and card network. This page is not a guide to winning any dispute.</p>
+  <p class="foot-privacy">This page counts visits and clicks through PostHog, never your email or anything you type. It stays off if your browser sends Do Not Track.</p>
+  <p>Built by Vladyslav Ilchenko, product manager. <a href="https://github.com/aIdvalor" data-cta="github">aIdvalor on GitHub</a></p>
+</footer>
+<script src="web/analytics.js" defer></script>
+<script src="web/waitlist.js" defer></script>
+</body>
+</html>
