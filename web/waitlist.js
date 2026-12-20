@@ -4,8 +4,8 @@
 (function () {
   'use strict';
   var CONFIG = {
-    formAction: 'https://docs.google.com/forms/d/e/FORM_ID_PLACEHOLDER/formResponse',
-    emailField: 'entry.0000000000'
+    formAction: 'https://docs.google.com/forms/d/e/1FAIpQLScAXczepNr3uX5aKObhv--wR50kMUtT0Cq1eVRKcU6XJNdOtQ/formResponse',
+    emailField: 'entry.1899062043'
   };
   var live = CONFIG.formAction.indexOf('PLACEHOLDER') === -1 && /^entry\.\d{6,}$/.test(CONFIG.emailField);
   var form = document.getElementById('wl'), email = document.getElementById('email'),

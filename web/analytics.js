@@ -16,7 +16,7 @@
 
   /* ===== CONFIG (edit here only) ===== */
   var CONFIG = {
-    key: 'phc_REPLACE_WITH_PROJECT_KEY',
+    key: 'phc_zt7xzu22fPbbxm7VkB6HNKqj3zTVJQM9MnWVzHhpPxFR',
     host: 'https://us.i.posthog.com',   // EU project: https://eu.i.posthog.com (and match the page CSP)
     site: 'waitlist',
     // click target (CSS selector) -> label. Labels are fixed words, never user text.

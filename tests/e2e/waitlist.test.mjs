@@ -17,11 +17,11 @@ const FAKE = "phc_TESTKEYTESTKEYTESTKEY1234", EMAIL = "test.sentinel@example.com
 let checks = 0; const ok = (c, m) => { assert.ok(c, m); checks++; };
 
 const a = readFileSync(join(ROOT, "web/analytics.js"), "utf8"), w = readFileSync(join(ROOT, "web/waitlist.js"), "utf8");
-ok(a.includes("phc_REPLACE_WITH_PROJECT_KEY") && w.includes("FORM_ID_PLACEHOLDER") && w.includes("entry.0000000000"), "shipped files hold placeholders");
+ok(a.includes("phc_zt7xzu22fPbbxm7VkB6HNKqj3zTVJQM9MnWVzHhpPxFR") && w.includes("1FAIpQLScAXczepNr3uX5aKObhv--wR50kMUtT0Cq1eVRKcU6XJNdOtQ") && w.includes("entry.1899062043"), "shipped files carry the PostHog key and the Google Form id/field");
 const tmp = mkdtempSync(join(tmpdir(), "wl-"));
 cpSync(ROOT, tmp, { recursive: true, filter: s => !/\/(\.git|node_modules)(\/|$)/.test(s) });
-writeFileSync(join(tmp, "web/analytics.js"), a.replace("phc_REPLACE_WITH_PROJECT_KEY", FAKE));
-writeFileSync(join(tmp, "web/waitlist.js"), w.replace("FORM_ID_PLACEHOLDER", "1FAIpQLSfakefakefake").replace("entry.0000000000", "entry.1234567890"));
+writeFileSync(join(tmp, "web/analytics.js"), a.replace("phc_zt7xzu22fPbbxm7VkB6HNKqj3zTVJQM9MnWVzHhpPxFR", FAKE));
+writeFileSync(join(tmp, "web/waitlist.js"), w.replace("1FAIpQLScAXczepNr3uX5aKObhv--wR50kMUtT0Cq1eVRKcU6XJNdOtQ", "1FAIpQLSfakefakefake").replace("entry.1899062043", "entry.1234567890"));
 
 const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
 async function session(root, fn) {
@@ -73,8 +73,12 @@ ok(!evs.find(e => e.event === "waitlist_submit").properties.cta, "waitlist_submi
 const hp = await session(tmp, async p => { await p.evaluate(() => { document.getElementById("site").value = "x"; }); await p.fill("#email", EMAIL); await p.click("#go"); });
 ok(hp.gf.length === 0, "honeypot filled: nothing sent to the form");
 
-// 3) shipped placeholders: form closed, nothing sent anywhere
-const ph0 = await session(ROOT, async p => {
+// 3) placeholders: a copy with key and form swapped back to placeholders keeps the form closed, nothing sent anywhere
+const tmp0 = mkdtempSync(join(tmpdir(), "wl-ph-"));
+cpSync(ROOT, tmp0, { recursive: true, filter: s => !/\/(\.git|node_modules)(\/|$)/.test(s) });
+writeFileSync(join(tmp0, "web/analytics.js"), a.replace("phc_zt7xzu22fPbbxm7VkB6HNKqj3zTVJQM9MnWVzHhpPxFR", "phc_REPLACE_WITH_PROJECT_KEY"));
+writeFileSync(join(tmp0, "web/waitlist.js"), w.replace("1FAIpQLScAXczepNr3uX5aKObhv--wR50kMUtT0Cq1eVRKcU6XJNdOtQ", "FORM_ID_PLACEHOLDER").replace("entry.1899062043", "entry.0000000000"));
+const ph0 = await session(tmp0, async p => {
   ok(await p.isDisabled("#go") && /not open yet/.test(await p.textContent("#msg")), "placeholder: form is closed with a plain message");
 });
 ok(ph0.gf.length === 0 && ph0.ph.length === 0, "placeholder: nothing sent to the form or PostHog");
